@@ -16,9 +16,7 @@
 
   services.prometheus = {
     enable = true;
-    extraFlags = [
-      "--config.file=/home/nono/data/prometheus/prometheus.yml"
-    ];
+    configText = builtins.readFile /home/nono/data/prometheus.yml;
   };
 
   services.grafana = {

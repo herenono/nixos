@@ -16,7 +16,7 @@
     nodejs
     rustc cargo
     # ops
-    docker
+    docker docker-compose
     ansible terraform jenkins
     prometheus grafana
     # ai
