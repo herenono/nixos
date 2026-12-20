@@ -16,7 +16,7 @@
 
   services.prometheus = {
     enable = true;
-    configText = builtins.readFile /home/nono/data/prometheus.yml;
+    configText = builtins.readFile /home/nono/data/prometheus/prometheus.yml;
   };
 
   services.grafana = {
