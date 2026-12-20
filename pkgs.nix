@@ -17,7 +17,7 @@
     rustc cargo
     # ops
     docker docker-compose
-    ansible terraform jenkins
+    ansible terraform jenkins awscli2
     prometheus grafana
     # ai
     codex
