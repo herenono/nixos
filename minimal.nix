@@ -1,19 +1,9 @@
 { config, pkgs, ... }:
 
 {
-  boot.kernel.sysctl = {
-  "net.ipv4.ip_unprivileged_port_start" = 1000;
-  };
-
-  security.sudo = {
-    enable = true;
-    wheelNeedsPassword = false;
-  };
 
   networking.firewall.enable = false;
-  networking.proxy.default = "http://10.0.0.10:7897";
 
-  nixpkgs.config.allowUnfree = true;
   nix.settings = {
     trusted-users = [ "root" "nono" ];
     substituters = [
