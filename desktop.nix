@@ -9,8 +9,10 @@
 
   environment.systemPackages = with pkgs; [
     clash-verge-rev vscodium firefox
+    kdePackages.dragon
   ];
 
+  programs.gamemode.enable = true;
   programs.steam = {
     enable = true;
   };

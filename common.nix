@@ -12,6 +12,7 @@
   nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
     # tools
+    ntfs3g
     vim nano
     which unzip
     cronie htop psmisc fastfetch
