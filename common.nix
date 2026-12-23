@@ -4,6 +4,11 @@
 
   networking.wireless.enable = true;
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
   security.sudo = {
     enable = true;
     wheelNeedsPassword = false;

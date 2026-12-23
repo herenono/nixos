@@ -1,6 +1,11 @@
 { config, pkgs, ... }:
 
 {
+  
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
 
   services = {
     desktopManager.plasma6.enable = true;
@@ -9,7 +14,7 @@
 
   environment.systemPackages = with pkgs; [
     clash-verge-rev vscodium firefox
-    kdePackages.dragon
+    vlc
   ];
 
   programs.gamemode.enable = true;

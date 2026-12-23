@@ -8,6 +8,7 @@
     trusted-users = [ "root" "nono" ];
     substituters = [
       "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
+      "https://ftp.sjtu.edu.cn/nix-channels/store"
       "https://cache.nixos.org"
     ];
   };
