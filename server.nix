@@ -1,22 +1,26 @@
 { config, pkgs, ... }:
 
 {
-  # networking.proxy.default = "http://10.0.0.10:7897";
+  networking.proxy.default = "http://10.0.0.10:7897";
 
   boot.kernel.sysctl = {
     "net.ipv4.ip_unprivileged_port_start" = 1000;
   };
 
   environment.systemPackages = with pkgs; [
-    code-server jenkins prometheus grafana
+    # code-server 
+    jenkins prometheus grafana
+    wineWow64Packages.stable
   ];
 
+/*
   services.code-server = {
     enable = true;
     host = "10.0.0.100";
     port = 1000;
     user = "nono";
   };
+*/
 
   services.jenkins = {
     enable = true;

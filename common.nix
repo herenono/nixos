@@ -4,11 +4,6 @@
 
   networking.wireless.enable = true;
 
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
-
   security.sudo = {
     enable = true;
     wheelNeedsPassword = false;
@@ -33,7 +28,7 @@
     docker docker-compose
     ansible terraform awscli2
     # ai
-    codex
+    codex deepseek-harness
   ];
 
   virtualisation.docker.enable = true;
