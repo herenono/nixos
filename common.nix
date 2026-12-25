@@ -28,7 +28,8 @@
     docker docker-compose
     ansible terraform awscli2
     # ai
-    codex deepseek-harness
+    codex deepseek-harness 
+    claude-code
   ];
 
   virtualisation.docker.enable = true;
