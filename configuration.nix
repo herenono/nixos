@@ -4,10 +4,8 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./minimal.nix
-      ./common.nix
-      ./desktop.nix
       ./server.nix
+      ./desktop.nix
     ];
 
   boot.loader.systemd-boot.enable = true;

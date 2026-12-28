@@ -2,6 +2,11 @@
 
 {
   
+  services = {
+    desktopManager.plasma6.enable = true;
+    displayManager.plasma-login-manager.enable = true;
+  };
+
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -18,23 +23,19 @@
     };
   };
 
-  services = {
-    desktopManager.plasma6.enable = true;
-    displayManager.plasma-login-manager.enable = true;
-  };
-
   environment.systemPackages = with pkgs; [
-    clash-verge-rev vscodium firefox
+    clash-verge-rev
+    vscodium firefox openlogi
     vlc wineWow64Packages.stable
   ];
 
+  users.users.nono.extraGroups = [ "wireshark" ];
   programs.wireshark = {
     enable = true;
     package = pkgs.wireshark;
     dumpcap.enable = true;
     usbmon.enable = false;
   };
-  users.users.nono.extraGroups = [ "wireshark" ];
 
   programs.gamemode.enable = true;
   programs.steam = {
@@ -43,5 +44,5 @@
       kdePackages.breeze
     ];
   };
-}
 
+}

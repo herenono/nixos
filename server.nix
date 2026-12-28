@@ -1,41 +1,65 @@
 { config, pkgs, ... }:
 
 {
+
+  networking.firewall.enable = false;
   # networking.proxy.default = "http://10.0.0.10:7897";
+
+  security.sudo = {
+    enable = true;
+    wheelNeedsPassword = false;
+  };
 
   boot.kernel.sysctl = {
     "net.ipv4.ip_unprivileged_port_start" = 1000;
   };
 
+  nixpkgs.config.allowUnfree = true;
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+    trusted-users = [ "root" "nono" ];
+    substituters = [
+      "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
+      "https://ftp.sjtu.edu.cn/nix-channels/store"
+      "https://cache.nixos.org"
+    ];
+  };
+
   environment.systemPackages = with pkgs; [
-    # code-server 
+    # tools
+    openssh ntfs3g
+    vim nano
+    which unzip
+    cronie htop psmisc fastfetch
+    curl wget nload subfinder nmap wireshark-cli
+    git gnumake
+    openssl mkcert easyrsa
+    # dev
+    python314 python314Packages.pip
+    go
+    nodejs
+    rustc cargo
+    # ops
+    docker docker-compose
+    ansible terraform awscli2
     jenkins prometheus grafana
+    # ai
+    codex deepseek-harness 
+    claude-code
   ];
 
-/*
-  services.code-server = {
-    enable = true;
-    host = "10.0.0.100";
-    port = 1000;
-    user = "nono";
-  };
-*/
+  virtualisation.docker.enable = true;
 
-  services.jenkins = {
-    enable = true;
-    port = 8080;
-  };
+  services.openssh.enable = true;
+  users.users.nono.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIuIG09yCBD3M/WYZ9S2sJVhgauaL7KJf5j/hQlkC08r nono@nono"
+    ];
 
-  services.prometheus = {
+  programs.git = {
     enable = true;
-    configText = builtins.readFile /home/nono/data/prometheus/prometheus.yml;
-  };
-
-  services.grafana = {
-    enable = true;
-    settings.server.http_addr = "10.0.0.100";
-    settings.server.http_port = 3000;
-    settings.security.secret_key = "SW2YcwTIb9zpOOhoPsMm";
+    config.user.name = "nono";
+    config.user.email = "nonodevops@gmail.com";
+    config.init.defaultBranch = "main";
   };
 
 }
