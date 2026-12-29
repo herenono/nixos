@@ -17,24 +17,14 @@
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
-        
+
+        specialArgs = {
+          inherit openlogi system;
+        };
+
         modules = [
           ./configuration.nix
-          openlogi.nixosModules.default
-
-          ({ pkgs, ... }: {
-            disabledModules = [
-              "programs/openlogi.nix"
-            ];
-
-            programs.openlogi = {
-              enable = true;
-              launchAtLogin = true;
-              package = openlogi.packages.${system}.openlogi.overrideAttrs (old: {
-                buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.zstd ];
-              });
-            };
-          })
+          ./modules/openlogi.nix
         ];
       };
     };
