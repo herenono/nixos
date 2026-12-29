@@ -25,7 +25,7 @@
 
   environment.systemPackages = with pkgs; [
     clash-verge-rev
-    vscodium firefox openlogi
+    vscodium firefox
     vlc wineWow64Packages.stable
   ];
 

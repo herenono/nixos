@@ -42,7 +42,6 @@
     # ops
     docker docker-compose
     ansible terraform awscli2
-    jenkins prometheus grafana
     # ai
     codex deepseek-harness 
     claude-code
